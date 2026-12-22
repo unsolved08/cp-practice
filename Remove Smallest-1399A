@@ -1,0 +1,40 @@
+#include <bits/stdc++.h>
+#define int long long
+
+using namespace std;
+signed main() {
+    int t;
+    cin>>t;
+    for(int i=0; i<t; i++){
+        int n;
+        cin>>n;
+        vector<int>v;
+        for(int i=0; i<n; i++){
+            int x;
+            cin>>x;
+            v.push_back(x);
+        }
+        sort(v.begin(),v.end());
+        if(v.size()==1){
+            cout<<"YES"<<"\n";
+        }else{
+            vector<int>diff(n-1,0);
+            for(int i=0; i<n-1; i++){
+                diff[i]=v[i+1]-v[i];
+            }
+            sort(diff.begin(),diff.end(),[](int x, int y){
+                return x>y;
+            });
+            
+            if(diff[0]>1){
+                cout<<"NO"<<"\n";
+            }else{
+                cout<<"YES"<<"\n";
+            }
+        }
+        
+    }
+
+    
+    return 0;
+}
