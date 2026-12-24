@@ -1,0 +1,45 @@
+#include <bits/stdc++.h
+#define int long long
+
+using namespace std;
+
+bool check(int k, int h, vector<int>& attack){
+        int damage = 0;
+        for(int i=0; i<n-1; i++){
+          damage += min(k, attack[i+1] - attack[i]);
+          if(damage>=h)
+            return True;
+          }
+          damage += k;
+          return damage >= h;
+    }
+
+signed main() {
+    int t;
+    cin>>t;
+    for(int i=0; i<t; i++){
+        int n,h;
+        cin >> n >> h;
+        vector<int> attack;
+        for(int j=0; j<n; j++){
+            int x;
+            cin>>x;
+            attack.push_back(x);
+        }
+        int low=0;
+        int high=h;
+        while(low<high){
+            int mid=low+(high-low)/2;
+            if(check(mid, h, attack)){
+                high=mid;
+            }else{
+                low=mid+1;
+            }
+        }
+        cout<<high<<"\n";
+        
+    }
+
+    
+    return 0;
+}
